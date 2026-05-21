@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Howell Munene | Software Developer & ICT Support</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        :root {
+            --bg: #030303;
+            --panel: #181818;
+            --panel-2: #222222;
+            --line: #313131;
+            --line-soft: #242424;
+            --text: #f3f3f3;
+            --muted: #b5b5b5;
+            --soft: #777777;
+            --white: #ffffff;
+            --accent: #e7e7e7;
+            --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: "Plus Jakarta Sans", Arial, sans-serif;
+            line-height: 1.65;
+            min-height: 100vh;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 72px 72px;
+            mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), transparent 65%);
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        .page-shell {
+            width: min(1180px, calc(100% - 40px));
+            margin: 0 auto;
+        }
+
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            padding: 16px 0;
+            backdrop-filter: blur(18px);
+            background: rgba(3, 3, 3, 0.72);
+        }
+
+        .nav {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .mark {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            color: var(--white);
+            font-weight: 800;
+            letter-spacing: -0.08em;
+            background: linear-gradient(145deg, #606060, #1e1e1e);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 4px;
+            align-items: center;
+            justify-content: center;
+            padding: 8px;
+            border: 1px solid var(--line-soft);
+            border-radius: 16px;
+            background: rgba(28, 28, 28, 0.86);
+            box-shadow: var(--shadow);
+        }
+
+        .nav-links a {
+            min-width: 76px;
+            padding: 8px 12px;
+            border-radius: 10px;
+            color: var(--muted);
+            font-size: 0.78rem;
+            font-weight: 800;
+            text-align: center;
+        }
+
+        .nav-links a:hover,
+        .nav-links a:focus-visible {
+            background: #2c2c2c;
+            color: var(--white);
+            outline: none;
+        }
+
+        .talk-link {
+            justify-self: end;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 18px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            background: #5a5a5a;
+            color: var(--white);
+            font-size: 0.82rem;
+            font-weight: 800;
+        }
+
+        .hero {
+            min-height: 690px;
+            display: grid;
+            grid-template-columns: 1.02fr 0.98fr;
+            align-items: center;
+            gap: 60px;
+            padding: 34px 0 78px;
+        }
+
+        .eyebrow {
+            color: var(--white);
+            font-size: 1.08rem;
+            font-weight: 800;
+            margin-bottom: 14px;
+        }
+
+        .hero h1 {
+            max-width: 620px;
+            font-size: clamp(3.2rem, 8vw, 6.8rem);
+            line-height: 0.92;
+            letter-spacing: 0;
+            font-weight: 800;
+        }
+
+        .hero-copy {
+            max-width: 520px;
+            color: var(--muted);
+            font-size: 0.98rem;
+            font-weight: 600;
+            margin: 24px 0 28px;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            align-items: center;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            min-height: 44px;
+            padding: 0 18px;
+            border-radius: 10px;
+            border: 1px solid var(--line);
+            background: var(--panel-2);
+            color: var(--white);
+            font-size: 0.82rem;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .btn.primary {
+            background: #efefef;
+            color: #111111;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+        }
+
+        .socials {
+            display: flex;
+            gap: 18px;
+            margin-top: 36px;
+        }
+
+        .socials a {
+            width: 36px;
+            height: 36px;
+            display: grid;
+            place-items: center;
+            color: var(--white);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .portrait-wrap {
+            position: relative;
+            min-height: 520px;
+            display: grid;
+            place-items: center;
+        }
+
+        .portrait-card {
+            position: relative;
+            width: min(390px, 78vw);
+            aspect-ratio: 0.78;
+            display: grid;
+            align-items: end;
+            overflow: hidden;
+            border-radius: 22px 22px 6px 6px;
+            background: linear-gradient(180deg, #202020, #0a0a0a);
+            filter: grayscale(100%);
+            box-shadow: 0 46px 100px rgba(0, 0, 0, 0.72);
+        }
+
+        .portrait-card::before {
+            content: "";
+            position: absolute;
+            inset: 16% -10% -12%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.16), transparent 62%);
+        }
+
+        .portrait-card img {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            opacity: 0.72;
+            mix-blend-mode: luminosity;
+        }
+
+        .status-card {
+            position: absolute;
+            right: 0;
+            bottom: 38px;
+            width: 210px;
+            padding: 14px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: rgba(24, 24, 24, 0.92);
+            box-shadow: var(--shadow);
+        }
+
+        .status-card span {
+            display: block;
+            color: var(--soft);
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .status-card strong {
+            display: block;
+            color: var(--white);
+            font-size: 0.95rem;
+            line-height: 1.35;
+            margin-top: 6px;
+        }
+
+        section {
+            padding: 74px 0;
+        }
+
+        .section-head {
+            max-width: 720px;
+            margin: 0 auto 34px;
+            text-align: center;
+        }
+
+        .section-head.left {
+            margin-left: 0;
+            text-align: left;
+        }
+
+        .section-head h2 {
+            font-size: clamp(2rem, 4vw, 3.1rem);
+            line-height: 1;
+            letter-spacing: 0;
+            margin-bottom: 14px;
+        }
+
+        .section-head p {
+            color: var(--muted);
+            font-size: 0.94rem;
+            font-weight: 700;
+        }
+
+        .grid {
+            display: grid;
+            gap: 22px;
+        }
+
+        .services-grid {
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        .card {
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: linear-gradient(180deg, var(--panel-2), var(--panel));
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        }
+
+        .service-card {
+            min-height: 290px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-icon {
+            width: 44px;
+            height: 44px;
+            display: grid;
+            place-items: center;
+            margin-bottom: 18px;
+            border-radius: 10px;
+            border: 1px solid var(--line);
+            color: var(--white);
+            background: #2b2b2b;
+        }
+
+        .service-card h3,
+        .project-card h3 {
+            font-size: 1.18rem;
+            line-height: 1.2;
+            margin-bottom: 12px;
+        }
+
+        .service-card p,
+        .project-card p,
+        .timeline p {
+            color: var(--muted);
+            font-size: 0.86rem;
+            font-weight: 600;
+        }
+
+        .card-tags {
+            display: grid;
+            gap: 10px;
+            margin-top: auto;
+            padding-top: 22px;
+        }
+
+        .tag {
+            min-height: 38px;
+            display: inline-flex;
+            align-items: center;
+            padding: 0 14px;
+            border: 1px solid var(--line-soft);
+            border-radius: 7px;
+            background: rgba(255, 255, 255, 0.045);
+            color: var(--accent);
+            font-size: 0.76rem;
+            font-weight: 800;
+        }
+
+        .about-copy {
+            max-width: 1040px;
+            margin: 0 auto;
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.98rem;
+            font-weight: 600;
+        }
+
+        .approach-grid {
+            grid-template-columns: repeat(3, 1fr);
+            margin: 34px 0 30px;
+        }
+
+        .approach-card {
+            min-height: 72px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 16px 18px;
+            background: #2b2b2b;
+        }
+
+        .step {
+            width: 34px;
+            height: 34px;
+            flex: 0 0 34px;
+            display: grid;
+            place-items: center;
+            border-radius: 8px;
+            background: #e8e8e8;
+            color: #151515;
+            font-size: 0.72rem;
+            font-weight: 900;
+        }
+
+        .approach-card strong {
+            font-size: 0.82rem;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 72px;
+            text-align: center;
+            margin-top: 22px;
+        }
+
+        .stat strong {
+            display: block;
+            font-size: 1.82rem;
+            line-height: 1;
+        }
+
+        .stat span {
+            color: var(--muted);
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+
+        .skills-grid {
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        .skill-card {
+            min-height: 194px;
+            padding: 22px;
+        }
+
+        .skill-card h3 {
+            font-size: 1rem;
+            margin-bottom: 16px;
+        }
+
+        .pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .pill {
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            padding: 7px 11px;
+            background: #272727;
+            color: var(--muted);
+            font-size: 0.72rem;
+            font-weight: 800;
+        }
+
+        .work-layout {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 28px;
+            align-items: start;
+        }
+
+        .impact-panel {
+            padding: 28px;
+            position: sticky;
+            top: 102px;
+        }
+
+        .impact-panel h3 {
+            font-size: 2.1rem;
+            line-height: 1.05;
+            margin-bottom: 18px;
+        }
+
+        .impact-list {
+            display: grid;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .impact-list li {
+            list-style: none;
+            display: flex;
+            gap: 10px;
+            color: var(--muted);
+            font-size: 0.88rem;
+            font-weight: 700;
+        }
+
+        .impact-list i {
+            color: var(--white);
+            margin-top: 5px;
+        }
+
+        .timeline {
+            display: grid;
+            gap: 16px;
+        }
+
+        .timeline-item {
+            padding: 22px;
+        }
+
+        .timeline-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 10px;
+        }
+
+        .timeline-top h3 {
+            font-size: 1.02rem;
+        }
+
+        .timeline-top span {
+            color: var(--soft);
+            white-space: nowrap;
+            font-size: 0.76rem;
+            font-weight: 800;
+        }
+
+        .project-grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .project-card {
+            min-height: 320px;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 18px 0;
+        }
+
+        .project-link {
+            margin-top: auto;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--white);
+            font-size: 0.82rem;
+            font-weight: 900;
+        }
+
+        .contact {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+            align-items: stretch;
+        }
+
+        .contact-panel {
+            padding: 30px;
+        }
+
+        .contact-panel h2 {
+            font-size: clamp(2rem, 5vw, 4rem);
+            line-height: 0.95;
+            margin-bottom: 20px;
+        }
+
+        .contact-lines {
+            display: grid;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .contact-lines a,
+        .contact-lines span {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--muted);
+            font-weight: 800;
+            overflow-wrap: anywhere;
+        }
+
+        .contact-form {
+            display: grid;
+            gap: 12px;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: #101010;
+            color: var(--white);
+            font: inherit;
+            min-height: 48px;
+            padding: 12px 14px;
+        }
+
+        textarea {
+            min-height: 142px;
+            resize: vertical;
+        }
+
+        .site-footer {
+            border-top: 1px solid var(--line-soft);
+            color: var(--soft);
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 28px 0 44px;
+            text-align: center;
+        }
+
+        @media (max-width: 980px) {
+            .nav {
+                grid-template-columns: auto 1fr;
+            }
+
+            .nav-links {
+                grid-column: 1 / -1;
+                order: 3;
+                overflow-x: auto;
+                justify-content: flex-start;
+            }
+
+            .talk-link {
+                grid-column: 2;
+                justify-self: end;
+            }
+
+            .hero,
+            .work-layout,
+            .contact {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                min-height: auto;
+                padding-top: 48px;
+                gap: 32px;
+            }
+
+            .portrait-wrap {
+                min-height: 440px;
+            }
+
+            .services-grid,
+            .skills-grid,
+            .project-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .impact-panel {
+                position: static;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .page-shell {
+                width: min(100% - 28px, 1180px);
+            }
+
+            .site-header {
+                padding-top: 10px;
+            }
+
+            .nav-links a {
+                min-width: auto;
+                padding-inline: 11px;
+            }
+
+            .talk-link {
+                padding-inline: 13px;
+            }
+
+            .hero h1 {
+                font-size: clamp(2.8rem, 16vw, 4.2rem);
+            }
+
+            .hero-copy {
+                max-width: none;
+            }
+
+            .portrait-card {
+                width: min(310px, 82vw);
+            }
+
+            .status-card {
+                left: 0;
+                right: auto;
+                bottom: 16px;
+            }
+
+            section {
+                padding: 54px 0;
+            }
+
+            .services-grid,
+            .skills-grid,
+            .project-grid,
+            .approach-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                gap: 20px;
+                justify-content: space-between;
+            }
+
+            .timeline-top {
+                display: block;
+            }
+
+            .timeline-top span {
+                display: inline-block;
+                margin-top: 6px;
+                white-space: normal;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <nav class="page-shell nav" aria-label="Primary navigation">
+            <a class="mark" href="#home" aria-label="Howell Munene home">hm</a>
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#services">Services</a>
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#work">Work</a>
+                <a href="#projects">Projects</a>
+            </div>
+            <a class="talk-link" href="#contact">Let's Talk</a>
+        </nav>
+    </header>
+
+    <main id="home" class="page-shell">
+        <section class="hero" aria-label="Introduction">
+            <div>
+                <p class="eyebrow">I am Howell Munene</p>
+                <h1>Software Developer & ICT Problem Solver</h1>
+                <p class="hero-copy">Blending software development, IT support, data workflows, and administrative discipline to build clean systems that help people work faster and with less friction.</p>
+                <div class="actions">
+                    <a class="btn primary" href="#projects"><i class="fa-solid fa-layer-group"></i> View Projects</a>
+                    <a class="btn" href="mailto:Munenehowell3@gmail.com"><i class="fa-solid fa-paper-plane"></i> Hire Me</a>
+                </div>
+                <div class="socials" aria-label="Social links">
+                    <a href="https://www.linkedin.com/in/munene-howell-146163202/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="https://github.com/Native-254" target="_blank" rel="noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                    <a href="mailto:Munenehowell3@gmail.com" aria-label="Email Howell"><i class="fa-solid fa-envelope"></i></a>
+                </div>
+            </div>
+
+            <div class="portrait-wrap" aria-label="Profile image">
+                <div class="portrait-card">
+                    <img src="Assets/header.png" alt="Generic portrait placeholder for Howell Munene">
+                </div>
+                <div class="status-card">
+                    <span>Current focus</span>
+                    <strong>ICT support, tutoring, full-stack builds, and workflow automation.</strong>
+                </div>
+            </div>
+        </section>
+
+        <section id="services">
+            <div class="section-head">
+                <h2>Services</h2>
+                <p>Designing reliable digital systems for everyday teams, schools, offices, and growing businesses.</p>
+            </div>
+            <div class="grid services-grid">
+                <article class="card service-card">
+                    <div class="card-icon"><i class="fa-solid fa-code"></i></div>
+                    <h3>Web & Software Development</h3>
+                    <p>Clean frontends, dashboards, portals, and database-backed apps using JavaScript, .NET, Java, and SQL.</p>
+                    <div class="card-tags">
+                        <span class="tag">Responsive interfaces</span>
+                        <span class="tag">Business logic</span>
+                    </div>
+                </article>
+                <article class="card service-card">
+                    <div class="card-icon"><i class="fa-solid fa-database"></i></div>
+                    <h3>Database & Records Systems</h3>
+                    <p>Structured storage, retrieval, reporting, and admin tooling for teams that need accurate data they can trust.</p>
+                    <div class="card-tags">
+                        <span class="tag">MySQL / MS Access</span>
+                        <span class="tag">Data workflows</span>
+                    </div>
+                </article>
+                <article class="card service-card">
+                    <div class="card-icon"><i class="fa-solid fa-headset"></i></div>
+                    <h3>ICT Support & Training</h3>
+                    <p>First-line support, computer setup, software installs, troubleshooting, and practical tutoring for learners.</p>
+                    <div class="card-tags">
+                        <span class="tag">User support</span>
+                        <span class="tag">Hardware basics</span>
+                    </div>
+                </article>
+                <article class="card service-card">
+                    <div class="card-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                    <h3>UI/UX & Process Design</h3>
+                    <p>Interfaces and office workflows shaped around clarity, speed, and the real behavior of the people using them.</p>
+                    <div class="card-tags">
+                        <span class="tag">Interface design</span>
+                        <span class="tag">Workflow cleanup</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="about">
+            <div class="section-head">
+                <h2>About Me</h2>
+            </div>
+            <p class="about-copy">I am a software development student at KCA University and a hands-on ICT professional in Nairobi. My work sits where code meets operations: supporting users, managing systems, teaching practical computer skills, and turning paper-heavy processes into organized digital workflows.</p>
+            <div class="grid approach-grid">
+                <div class="card approach-card"><span class="step">01</span><strong>Understand the user, process, and pain point</strong></div>
+                <div class="card approach-card"><span class="step">02</span><strong>Build simple, maintainable tools around the job</strong></div>
+                <div class="card approach-card"><span class="step">03</span><strong>Test, support, document, and improve the system</strong></div>
+            </div>
+            <div class="stats" aria-label="Key achievements">
+                <div class="stat"><strong>95%</strong><span>First-contact resolution</span></div>
+                <div class="stat"><strong>500+</strong><span>Records handled</span></div>
+                <div class="stat"><strong>15+</strong><span>Public builds on GitHub</span></div>
+            </div>
+        </section>
+
+        <section id="skills">
+            <div class="section-head">
+                <h2>Skills</h2>
+                <p>Practical engineering, support, and data skills for building useful systems.</p>
+            </div>
+            <div class="grid skills-grid">
+                <article class="card skill-card">
+                    <h3>Programming</h3>
+                    <div class="pills">
+                        <span class="pill">Java</span>
+                        <span class="pill">.NET</span>
+                        <span class="pill">JavaScript</span>
+                        <span class="pill">Web Programming</span>
+                    </div>
+                </article>
+                <article class="card skill-card">
+                    <h3>Data & Databases</h3>
+                    <div class="pills">
+                        <span class="pill">MySQL</span>
+                        <span class="pill">MS Access</span>
+                        <span class="pill">Data Storage</span>
+                        <span class="pill">Retrieval</span>
+                    </div>
+                </article>
+                <article class="card skill-card">
+                    <h3>Support & Operations</h3>
+                    <div class="pills">
+                        <span class="pill">Ticketing</span>
+                        <span class="pill">Troubleshooting</span>
+                        <span class="pill">Software Setup</span>
+                        <span class="pill">Inventory</span>
+                    </div>
+                </article>
+                <article class="card skill-card">
+                    <h3>Design & Tools</h3>
+                    <div class="pills">
+                        <span class="pill">UI/UX</span>
+                        <span class="pill">Git</span>
+                        <span class="pill">GitHub</span>
+                        <span class="pill">MS Office</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="work">
+            <div class="work-layout">
+                <aside class="card impact-panel">
+                    <h3>Experience shaped by support, systems, and measurable improvement.</h3>
+                    <p class="hero-copy">From university ICT support to administrative digitization and tutoring, the through-line is simple: make tools easier to use and operations easier to trust.</p>
+                    <ul class="impact-list">
+                        <li><i class="fa-solid fa-check"></i> Supported 200+ faculty, staff, and students.</li>
+                        <li><i class="fa-solid fa-check"></i> Reduced document retrieval time by 40% through a new filing system.</li>
+                        <li><i class="fa-solid fa-check"></i> Managed inventory and deployment for 50+ computers and ICT assets.</li>
+                    </ul>
+                </aside>
+                <div class="timeline">
+                    <article class="card timeline-item">
+                        <div class="timeline-top">
+                            <h3>ICT Support Intern - University of Nairobi</h3>
+                            <span>Jul 2025 - Present</span>
+                        </div>
+                        <p>Delivered first-line technical support across ticketing, phone, and in-person channels; installed Adobe Creative Suite and SPSS; maintained computers and ICT equipment.</p>
+                    </article>
+                    <article class="card timeline-item">
+                        <div class="timeline-top">
+                            <h3>ICT Tutor - Makini Driving & Computer School</h3>
+                            <span>Mar 2026 - Present</span>
+                        </div>
+                        <p>Tutoring core computer packages, programming, and hardware maintenance while managing email operations and a custom payments system.</p>
+                    </article>
+                    <article class="card timeline-item">
+                        <div class="timeline-top">
+                            <h3>Office Assistant - Chief's Office, Kayole</h3>
+                            <span>Apr 2022 - Nov 2022</span>
+                        </div>
+                        <p>Processed 500+ administrative records with 99% accuracy, coordinated monthly meetings, and digitized paper-heavy office workflows.</p>
+                    </article>
+                    <article class="card timeline-item">
+                        <div class="timeline-top">
+                            <h3>Sales Consultant - Jumia Kenya</h3>
+                            <span>Aug 2019 - Present</span>
+                        </div>
+                        <p>Used customer survey data for product recommendations, tracked inventory digitally, processed orders accurately, and supported customers with platform and payment issues.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects">
+            <div class="section-head">
+                <h2>Projects</h2>
+                <p>Selected public GitHub work from Native-254, turned into cards with the clearest product story.</p>
+            </div>
+            <div class="grid project-grid">
+                <article class="card project-card">
+                    <div class="card-icon"><i class="fa-solid fa-money-check-dollar"></i></div>
+                    <h3>PayrollPro</h3>
+                    <p>A full-stack payroll management system for employee records, attendance, payroll automation, payslips, reporting, and role-based security.</p>
+                    <div class="project-meta">
+                        <span class="pill">React</span>
+                        <span class="pill">TypeScript</span>
+                        <span class="pill">PostgreSQL</span>
+                    </div>
+                    <a class="project-link" href="https://github.com/Native-254/PayrollTracker" target="_blank" rel="noreferrer">View Repository <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </article>
+                <article class="card project-card">
+                    <div class="card-icon"><i class="fa-solid fa-car-side"></i></div>
+                    <h3>TheCarGallery</h3>
+                    <p>An interactive 3D car showroom concept with WebGL visuals, showroom switching, custom controls, and a polished presentation layer.</p>
+                    <div class="project-meta">
+                        <span class="pill">Three.js</span>
+                        <span class="pill">WebGL</span>
+                        <span class="pill">JavaScript</span>
+                    </div>
+                    <a class="project-link" href="https://github.com/Native-254/TheCarGallery" target="_blank" rel="noreferrer">View Repository <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </article>
+                <article class="card project-card">
+                    <div class="card-icon"><i class="fa-solid fa-list-check"></i></div>
+                    <h3>TaskIt</h3>
+                    <p>A distributed task management system for teams, with assignments, priority labels, collaboration, dashboard analytics, and role-based permissions.</p>
+                    <div class="project-meta">
+                        <span class="pill">ASP.NET Core</span>
+                        <span class="pill">MVC</span>
+                        <span class="pill">PostgreSQL</span>
+                    </div>
+                    <a class="project-link" href="https://github.com/Native-254/TaskIt" target="_blank" rel="noreferrer">View Repository <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </article>
+                <article class="card project-card">
+                    <div class="card-icon"><i class="fa-solid fa-file-pen"></i></div>
+                    <h3>LogIT / DevIT</h3>
+                    <p>A developer documentation tool with rich text editing, Supabase authentication, dashboards, document storage, and collaborative workflows.</p>
+                    <div class="project-meta">
+                        <span class="pill">Next.js</span>
+                        <span class="pill">Supabase</span>
+                        <span class="pill">Tailwind</span>
+                    </div>
+                    <a class="project-link" href="https://github.com/Native-254/LogIT" target="_blank" rel="noreferrer">View Repository <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </article>
+                <article class="card project-card">
+                    <div class="card-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                    <h3>Makini Driving School</h3>
+                    <p>A school-oriented build connected to tutoring operations, learner services, email workflows, and payment management needs.</p>
+                    <div class="project-meta">
+                        <span class="pill">School system</span>
+                        <span class="pill">Payments</span>
+                        <span class="pill">Admin</span>
+                    </div>
+                    <a class="project-link" href="https://github.com/Native-254/makinidrivingschool" target="_blank" rel="noreferrer">View Repository <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </article>
+                <article class="card project-card">
+                    <div class="card-icon"><i class="fa-solid fa-box-archive"></i></div>
+                    <h3>More Native-254 Builds</h3>
+                    <p>BankIT, WorkIT, WagerWise, money-tracker, Softmap, login-signup, and portfolio experiments show steady exploration across practical app ideas.</p>
+                    <div class="project-meta">
+                        <span class="pill">Fintech</span>
+                        <span class="pill">Productivity</span>
+                        <span class="pill">Portfolio</span>
+                    </div>
+                    <a class="project-link" href="https://github.com/Native-254" target="_blank" rel="noreferrer">Open GitHub <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </article>
+            </div>
+        </section>
+
+        <section id="contact">
+            <div class="contact">
+                <div class="card contact-panel">
+                    <h2>Let's Build Something Useful.</h2>
+                    <p class="hero-copy">Available for web builds, admin systems, ICT support, tutoring, data workflows, and practical automation projects.</p>
+                    <div class="contact-lines">
+                        <a href="mailto:Munenehowell3@gmail.com"><i class="fa-solid fa-envelope"></i> Munenehowell3@gmail.com</a>
+                        <a href="tel:+254716369996"><i class="fa-solid fa-phone"></i> +254 716 369 996</a>
+                        <span><i class="fa-solid fa-location-dot"></i> Nairobi, Kenya</span>
+                        <a href="https://www.linkedin.com/in/munene-howell-146163202/" target="_blank" rel="noreferrer"><i class="fa-brands fa-linkedin-in"></i> LinkedIn Profile</a>
+                    </div>
+                </div>
+                <form class="card contact-panel contact-form" action="mailto:Munenehowell3@gmail.com" method="post" enctype="text/plain">
+                    <input name="name" type="text" placeholder="Name" aria-label="Name">
+                    <input name="email" type="email" placeholder="Email" aria-label="Email">
+                    <textarea name="message" placeholder="Project details" aria-label="Project details"></textarea>
+                    <button class="btn primary" type="submit"><i class="fa-solid fa-paper-plane"></i> Send Inquiry</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="page-shell">(c) 2026 Howell Munene. Software development, ICT support, and workflow systems from Nairobi.</div>
+    </footer>
+</body>
+</html>
